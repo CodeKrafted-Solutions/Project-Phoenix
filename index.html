@@ -8,11 +8,15 @@
 	<script src="https://cdn.tailwindcss.com"></script>
 	<style>
     	/* THIS IS THE BUG (Fixed width causes overlap on small screens) */
-    	.container {
-        	width: 900px; /* ISSUE: Fixed width leads to horizontal scrolling/overlap on mobile */
-        	margin: 0 auto;
-        	padding: 1.5rem;
-    	}
+    	/* TO (responsive fix) */
+    .container {
+        width: 95%;      /* responsive: uses percentage to avoid overflow on small screens */
+        max-width: 900px;/* optionally cap for large screens so layout doesn't become too wide */
+        margin: 0 auto;
+        padding: 1.5rem;
+        box-sizing: border-box;
+    }
+
 	</style>
 </head>
 <body class="bg-gray-100 font-sans">
